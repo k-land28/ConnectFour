@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CONNECT IV — Cyber Arena</title>
+<meta name="theme-color" content="#080d16">
+<title>CONNECT IV</title>
 
 <style>
 /* =========================
@@ -12,14 +13,15 @@
 ========================= */
 
 :root {
-  --bg: #070910;
-  --panel: #111723;
+  color-scheme: dark;
+
+  --bg: #080d16;
   --cyan: #50e9ff;
   --red: #ff3964;
   --yellow: #ffc83d;
   --text: #edf4ff;
   --muted: #77849c;
-  --border: rgba(145, 178, 225, .13);
+  --border: rgba(145,178,225,.16);
   --accent: var(--red);
 }
 
@@ -27,32 +29,71 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  min-height: 100dvh;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 15% 0%, #18243d 0%, transparent 45%),
-    radial-gradient(ellipse at 100% 90%, #21152d 0%, transparent 45%),
-    var(--bg);
-  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      #1b2a45,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      #24172e,
+      transparent 50%
+    ),
+    var(--bg);
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
+
   background-image:
-    linear-gradient(rgba(100,150,220,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100,150,220,.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(
+      #6496dc08 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #6496dc08 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
 }
 
 button {
+  appearance: none;
+  -webkit-appearance: none;
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -60,68 +101,108 @@ button {
 }
 
 button:disabled {
-  opacity: .3;
+  opacity: .35;
   cursor: default;
 }
 
 button:focus-visible {
   outline: 2px solid var(--cyan);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 /* =========================
-   MAIN LAYOUT
+   FULLSCREEN LAYOUT
 ========================= */
 
 .app {
   position: relative;
+
   width: min(100%, 560px);
+
+  height: 100vh;
+  height: 100dvh;
+
   margin: auto;
-  padding: 24px 18px 30px;
-  user-select: none;
+
+  padding-top:
+    max(14px, env(safe-area-inset-top));
+
+  padding-bottom:
+    max(14px, env(safe-area-inset-bottom));
+
+  padding-left:
+    max(16px, env(safe-area-inset-left));
+
+  padding-right:
+    max(16px, env(safe-area-inset-right));
+
+  display: flex;
+  flex-direction: column;
+
+  gap: clamp(6px, 1.6dvh, 16px);
+
+  overflow: hidden;
+  touch-action: none;
 }
 
+/* =========================
+   HEADER
+========================= */
+
 header {
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
 }
 
 .brand-label {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 4px;
   color: var(--cyan);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
 }
 
 h1 {
-  margin: 5px 0 0;
-  font-size: clamp(30px, 8vw, 44px);
+  font-size: clamp(25px, 8vw, 40px);
   font-weight: 900;
   font-style: italic;
-  letter-spacing: -2px;
+
+  letter-spacing: -1.8px;
   line-height: 1;
+
+  margin: 4px 0 0;
 }
 
 h1 span {
   color: var(--cyan);
-  text-shadow: 0 0 24px #50e9ff55;
+  text-shadow: 0 0 20px #50e9ff55;
 }
 
-.icon-btn {
+.sound-btn {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
+
   background: #ffffff08;
-  font-size: 19px;
-  transition: .2s;
+
+  transition: transform .15s;
 }
 
-.icon-btn:active {
+.sound-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sound-btn:active {
   transform: scale(.92);
 }
 
@@ -130,462 +211,127 @@ h1 span {
 ========================= */
 
 .mode-switch {
+  flex-shrink: 0;
+
   display: flex;
   padding: 4px;
   gap: 4px;
-  background: #0004;
+
   border: 1px solid var(--border);
-  border-radius: 14px;
-  margin-bottom: 18px;
+  border-radius: 12px;
+
+  background: #0003;
 }
 
 .mode-btn {
   flex: 1;
-  padding: 11px;
-  border: 0;
-  border-radius: 10px;
+
+  padding: 10px 4px;
+
+  border: none;
+  border-radius: 8px;
+
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
+
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
-  transition: .25s;
+
+  transition: .2s;
 }
 
 .mode-btn.active {
   color: var(--text);
-  background: linear-gradient(145deg, #283347, #1b2331);
-  box-shadow: 0 3px 8px #0005;
-}
 
-/* =========================
-   SCOREBOARD
-========================= */
+  background:
+    linear-gradient(
+      145deg,
+      #303d52,
+      #202939
+    );
 
-.scoreboard {
-  display: grid;
-  grid-template-columns: 1fr 64px 1fr;
-  gap: 10px;
-  align-items: center;
-}
-
-.player-card {
-  position: relative;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  background: linear-gradient(135deg, #18202e, #10151e);
-  transition: .3s;
-  overflow: hidden;
-}
-
-.player-card.red {
-  --player: var(--red);
-}
-
-.player-card.yellow {
-  --player: var(--yellow);
-}
-
-.player-card.active {
-  border-color: var(--player);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--player) 13%, transparent);
-}
-
-.player-card.active::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--player);
-  box-shadow: 0 0 12px var(--player);
-}
-
-.player-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.player-dot {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--player);
-  box-shadow: 0 0 10px var(--player);
-}
-
-.player-name {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.score {
-  margin-top: 4px;
-  font-size: 38px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-.yellow .score {
-  text-align: right;
-}
-
-.yellow .player-info {
-  justify-content: flex-end;
-}
-
-.round-info {
-  text-align: center;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
-  font-weight: 800;
-}
-
-.round-number {
-  font-size: 25px;
-  font-weight: 900;
-  color: var(--text);
-  margin-bottom: 4px;
+  box-shadow:
+    0 2px 5px #0005;
 }
 
 /* =========================
    TURN INDICATOR
 ========================= */
 
-.status-bar {
+.status {
+  flex-shrink: 0;
+
+  position: relative;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 9px;
-  min-height: 48px;
-  margin: 8px 0 0;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+
+  gap: 10px;
+
+  min-height: 42px;
+  padding: 8px;
+
+  border-radius: 12px;
+
   color: var(--accent);
+
+  transition:
+    color .25s,
+    background .25s;
 }
 
-.status-light {
-  width: 7px;
-  height: 7px;
+.status-dot {
+  flex-shrink: 0;
+
+  width: 13px;
+  height: 13px;
+
   border-radius: 50%;
+
   background: currentColor;
-  box-shadow: 0 0 10px currentColor;
-  animation: statusPulse 1.5s infinite;
-}
 
-@keyframes statusPulse {
-  50% { opacity: .4; }
-}
-
-/* =========================
-   BOARD
-========================= */
-
-.arena {
-  position: relative;
-}
-
-.column-markers {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-  margin: 0 12px 6px;
-}
-
-.marker {
-  height: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  color: #526078;
-  font-size: 9px;
-  font-weight: 800;
-  transition: .15s;
-}
-
-.marker::before {
-  content: "";
-  width: 0;
-  height: 0;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid currentColor;
-}
-
-.marker.selected {
-  color: var(--accent);
-  filter: drop-shadow(0 0 5px var(--accent));
-  transform: translateY(3px);
-}
-
-.board-shell {
-  position: relative;
-  padding: 12px;
-  border: 1px solid #46566d;
-  border-radius: 23px;
-  background:
-    linear-gradient(150deg, #334158, #151e2d 45%, #222e40);
   box-shadow:
-    inset 0 1px 0 #ffffff30,
-    inset 0 -4px 8px #0007,
-    0 8px 0 #080d16,
-    0 12px 0 #151e2b,
-    0 24px 50px #0009;
+    0 0 14px currentColor,
+    inset 0 1px 3px #fff8;
+
+  animation: statusPulse 1.6s infinite;
 }
 
-.board-shell::before,
-.board-shell::after {
-  content: "";
-  position: absolute;
-  top: 40%;
-  width: 3px;
-  height: 20%;
-  background: var(--cyan);
-  border-radius: 3px;
-  box-shadow: 0 0 12px var(--cyan);
-  opacity: .6;
-}
+.status-text {
+  font-size: clamp(14px, 4.5vw, 19px);
 
-.board-shell::before { left: -2px; }
-.board-shell::after { right: -2px; }
+  font-weight: 900;
+  letter-spacing: 1px;
 
-#board {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  grid-template-rows: repeat(6, 1fr);
-  gap: 5px;
-  width: 100%;
-  aspect-ratio: 7 / 6;
-  touch-action: manipulation;
-  isolation: isolate;
-}
-
-.cell {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 65%, #151d2b, #060a11 78%);
-  box-shadow:
-    inset 0 4px 8px #000c,
-    inset 0 -1px 2px #ffffff17,
-    0 1px 0 #ffffff14;
-  cursor: pointer;
-  transition: background .15s, box-shadow .15s;
-}
-
-.cell.selected {
-  background:
-    radial-gradient(circle, #273144, #090d16 80%);
-  box-shadow:
-    inset 0 0 10px #ffffff15,
-    0 0 0 1px #ffffff0d;
-}
-
-.cell.preview::after {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: .2;
-  border: 2px solid var(--accent);
-}
-
-/* =========================
-   3D DISCS
-========================= */
-
-.disc {
-  position: absolute;
-  inset: 5%;
-  border-radius: 50%;
-  z-index: 2;
-  pointer-events: none;
-  will-change: transform;
-  box-shadow:
-    inset 0 2px 3px #ffffff70,
-    inset 0 -5px 8px #0005,
-    0 4px 5px #0007;
-}
-
-.disc.red {
-  --coin: #ff3964;
-  --coin-light: #ff9bb0;
-  --coin-dark: #971536;
-  background: radial-gradient(
-    circle at 36% 25%,
-    #ff9eb2,
-    #ff456d 42%,
-    #c31843 78%,
-    #790d2a
-  );
-}
-
-.disc.yellow {
-  --coin: #ffc83d;
-  --coin-light: #fff1a6;
-  --coin-dark: #9f6508;
-  background: radial-gradient(
-    circle at 36% 25%,
-    #fff1b2,
-    #ffd345 42%,
-    #d99a0b 78%,
-    #8b5705
-  );
-}
-
-.disc::before {
-  content: "";
-  position: absolute;
-  inset: 10%;
-  border-radius: 50%;
-  border: 1px solid #ffffff45;
-  box-shadow:
-    inset 0 2px 4px #0003,
-    0 1px 0 #ffffff30;
-}
-
-.disc::after {
-  content: "";
-  position: absolute;
-  inset: 25%;
-  border-radius: 50%;
-  border: 1px solid #ffffff30;
-  background: linear-gradient(140deg, #ffffff0c, #0000000d);
-}
-
-.disc.falling {
-  z-index: 8;
-}
-
-.disc.win {
-  z-index: 5;
-  animation: winPulse 1s ease-in-out infinite;
-  box-shadow:
-    0 0 15px var(--coin),
-    0 0 28px var(--coin),
-    inset 0 2px 5px #fff8;
-}
-
-@keyframes winPulse {
-  50% {
-    transform: scale(1.06);
-    filter: brightness(1.35);
-  }
-}
-
-.disc.dim {
-  opacity: .35;
-  filter: saturate(.4);
-  transition: .6s;
-}
-
-/* =========================
-   EFFECTS
-========================= */
-
-#win-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.shockwave {
-  position: absolute;
-  inset: 5%;
-  z-index: 9;
-  border: 2px solid var(--effect-color);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: shockwave .45s ease-out forwards;
-}
-
-@keyframes shockwave {
-  from {
-    transform: scale(.8);
-    opacity: .9;
-  }
-  to {
-    transform: scale(1.65);
-    opacity: 0;
-  }
-}
-
-.particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  z-index: 12;
-  border-radius: 50%;
-  background: var(--effect-color);
-  box-shadow: 0 0 6px var(--effect-color);
-  pointer-events: none;
-}
-
-.confetti-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* =========================
-   RESULT
-========================= */
-
-.result {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 84px;
-  padding-top: 19px;
   text-align: center;
 }
 
-.result-title {
-  font-size: 25px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 1px;
+.status.victory {
+  background: #ffffff08;
 }
 
-.result-title.victory {
-  color: var(--accent);
-  text-shadow: 0 0 24px var(--accent);
-  animation: resultIn .5s cubic-bezier(.2,1.5,.4,1);
+.status.victory .status-text {
+  text-shadow: 0 0 20px currentColor;
+
+  animation:
+    victoryIn .5s
+    cubic-bezier(.2,1.6,.4,1);
 }
 
-.result-sub {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+@keyframes statusPulse {
+  50% {
+    opacity: .5;
+  }
 }
 
-@keyframes resultIn {
+@keyframes victoryIn {
   from {
     opacity: 0;
-    transform: scale(.65);
+    transform: scale(.7);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -593,73 +339,539 @@ h1 span {
 }
 
 /* =========================
+   BOARD AREA
+========================= */
+
+.arena {
+  flex: 1;
+
+  min-height: 0;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+/*
+  JavaScriptで利用可能な
+  縦幅・横幅からサイズを決定する
+*/
+
+.board-group {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* 落下位置を示す矢印 */
+
+.column-markers {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: 5px;
+
+  margin: 0 10px 5px;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+
+  height: 18px;
+
+  border: none;
+
+  color: #56667e;
+  background: transparent;
+
+  padding: 0;
+
+  transition: .15s;
+}
+
+.marker::before {
+  content: "";
+
+  width: 0;
+  height: 0;
+
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+}
+
+.marker.selected {
+  color: var(--accent);
+
+  filter:
+    drop-shadow(0 0 5px var(--accent));
+
+  transform: translateY(3px);
+}
+
+/* メタリックな盤面 */
+
+.board-shell {
+  position: relative;
+
+  padding: 10px;
+
+  border: 1px solid #52637c;
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #3c4b63,
+      #192332 50%,
+      #2c3a50
+    );
+
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    inset 0 -4px 7px #0006,
+    0 5px 0 #080c14,
+    0 8px 0 #1b2534,
+    0 16px 32px #0008;
+}
+
+.board-shell::before,
+.board-shell::after {
+  content: "";
+
+  position: absolute;
+
+  top: 37%;
+  width: 3px;
+  height: 26%;
+
+  border-radius: 3px;
+
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.board-shell::before {
+  left: -2px;
+}
+
+.board-shell::after {
+  right: -2px;
+}
+
+#board {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 7 / 6;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  grid-template-rows:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 5px;
+
+  isolation: isolate;
+}
+
+.cell {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 50% 70%,
+      #17212f,
+      #05080e 82%
+    );
+
+  box-shadow:
+    inset 0 4px 7px #000b,
+    inset 0 -1px 2px #ffffff15,
+    0 1px 0 #ffffff18;
+
+  cursor: pointer;
+
+  transition: background .15s;
+}
+
+.cell.selected {
+  background:
+    radial-gradient(
+      circle,
+      #29374c,
+      #090d16 85%
+    );
+}
+
+.cell.preview::after {
+  content: "";
+
+  position: absolute;
+  inset: 7%;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+  opacity: .22;
+
+  box-shadow:
+    0 0 8px var(--accent);
+}
+
+/* =========================
+   COINS
+========================= */
+
+.disc {
+  position: absolute;
+  inset: 5%;
+
+  border-radius: 50%;
+
+  z-index: 2;
+  pointer-events: none;
+
+  box-shadow:
+    inset 0 2px 3px #ffffff70,
+    inset 0 -5px 7px #0005,
+    0 3px 5px #0007;
+
+  will-change: transform;
+}
+
+.disc.red {
+  --coin: #ff3964;
+
+  background:
+    radial-gradient(
+      circle at 34% 23%,
+      #ff9db4,
+      #ff416b 42%,
+      #c21b45 78%,
+      #790d2a
+    );
+}
+
+.disc.yellow {
+  --coin: #ffc83d;
+
+  background:
+    radial-gradient(
+      circle at 34% 23%,
+      #fff2b5,
+      #ffd345 42%,
+      #d99a0b 78%,
+      #8b5705
+    );
+}
+
+.disc::before {
+  content: "";
+
+  position: absolute;
+  inset: 11%;
+
+  border-radius: 50%;
+  border: 1px solid #ffffff45;
+
+  box-shadow:
+    inset 0 2px 4px #0003,
+    0 1px 0 #ffffff30;
+}
+
+.disc::after {
+  content: "";
+
+  position: absolute;
+  inset: 26%;
+
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+}
+
+.disc.falling {
+  z-index: 20;
+}
+
+.disc.win {
+  z-index: 5;
+
+  animation: winPulse 1s infinite;
+
+  box-shadow:
+    0 0 12px var(--coin),
+    0 0 24px var(--coin),
+    inset 0 2px 4px #fff8;
+}
+
+.disc.dim {
+  opacity: .3;
+  filter: saturate(.4);
+
+  transition: .5s;
+}
+
+@keyframes winPulse {
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.4);
+  }
+}
+
+/* =========================
+   VISUAL EFFECTS
+========================= */
+
+#win-line {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 30;
+
+  pointer-events: none;
+  overflow: visible;
+}
+
+.shockwave {
+  position: absolute;
+  inset: 5%;
+
+  border: 2px solid var(--effect-color);
+  border-radius: 50%;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  animation:
+    shockwave .4s ease-out forwards;
+}
+
+@keyframes shockwave {
+  from {
+    transform: scale(.8);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--effect-color);
+  box-shadow: 0 0 6px var(--effect-color);
+
+  z-index: 12;
+
+  pointer-events: none;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 100;
+}
+
+/* =========================
    CONTROLS
 ========================= */
 
 .controls {
+  flex-shrink: 0;
+
   display: grid;
-  grid-template-columns: 54px 1fr 54px;
+  grid-template-columns: 1fr 1fr;
+
   gap: 10px;
+
+  padding-top: 8px;
+  padding-bottom: 4px;
 }
 
 .control-btn {
-  height: 50px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #1d2737, #121923);
-  font-size: 21px;
-  transition: .2s;
-}
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-.control-btn:active {
-  transform: scale(.95);
-}
+  gap: 8px;
 
-.primary-btn {
-  border: 1px solid #87f3ff66;
-  background: linear-gradient(135deg, #7beeff, #28bddb);
-  border-radius: 14px;
-  color: #071820;
+  height: clamp(40px, 7dvh, 52px);
+
+  border-radius: 12px;
+
   font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 900;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  transition:
+    transform .15s,
+    box-shadow .15s;
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+#undoBtn {
+  border: 1px solid var(--border);
+
+  background:
+    linear-gradient(
+      145deg,
+      #222e40,
+      #141c28
+    );
+}
+
+#resetBtn {
+  color: #071820;
+
+  border: 1px solid #a0f7ff66;
+
+  background:
+    linear-gradient(
+      135deg,
+      #84f0ff,
+      #28c0df
+    );
+
   box-shadow:
-    0 4px 0 #18758a,
-    0 8px 22px #50e9ff20;
-  transition: .15s;
+    0 3px 0 #18758a,
+    0 6px 18px #50e9ff20;
 }
 
-.primary-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #18758a;
-}
-
-.footer {
-  margin-top: 23px;
-  text-align: center;
-  font-size: 9px;
-  color: #4f5d72;
-  letter-spacing: 2px;
-  font-weight: 700;
+.control-btn:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 /* =========================
-   RESPONSIVE
+   SMALL SCREENS
 ========================= */
 
-@media (max-width: 380px) {
-  .app { padding: 18px 11px; }
-  .board-shell { padding: 9px; }
-  #board { gap: 4px; }
-  .scoreboard { gap: 6px; }
+@media (max-height: 650px) {
+  .app {
+    gap: 6px;
+  }
+
+  .brand-label {
+    font-size: 8px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .sound-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mode-btn {
+    padding: 7px 4px;
+  }
+
+  .status {
+    min-height: 34px;
+    padding: 4px;
+  }
+
+  .controls {
+    padding-top: 3px;
+  }
 }
 
-@media (min-width: 700px) and (min-height: 850px) {
-  .app { padding-top: 50px; }
+/* 横向きにも対応 */
+
+@media (orientation: landscape)
+and (max-height: 500px) {
+
+  .app {
+    width: 100%;
+    max-width: 760px;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(145px, .8fr)
+      minmax(0, 1.5fr);
+
+    grid-template-rows:
+      auto auto 1fr auto;
+
+    column-gap: 24px;
+    row-gap: 8px;
+  }
+
+  header {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .mode-switch {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .status {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .controls {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .arena {
+    grid-column: 2;
+    grid-row: 1 / 5;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
@@ -671,108 +883,148 @@ h1 span {
 
 <main class="app">
 
+  <!-- HEADER -->
+
   <header>
     <div>
-      <div class="brand-label">CYBER ARENA / 01</div>
-      <h1>CONNECT <span>IV</span></h1>
+      <div class="brand-label">
+        CYBER ARENA
+      </div>
+
+      <h1>
+        CONNECT <span>IV</span>
+      </h1>
     </div>
 
     <button
-      class="icon-btn"
       id="soundBtn"
+      class="sound-btn"
       aria-label="サウンド切り替え"
       aria-pressed="true"
-    >♪</button>
+    ></button>
   </header>
 
+  <!-- GAME MODE -->
+
   <div class="mode-switch">
-    <button class="mode-btn active" data-mode="pvp">
+
+    <button
+      class="mode-btn active"
+      data-mode="pvp"
+      aria-pressed="true"
+    >
       2 PLAYERS
     </button>
-    <button class="mode-btn" data-mode="cpu">
+
+    <button
+      class="mode-btn"
+      data-mode="cpu"
+      aria-pressed="false"
+    >
       VS COMPUTER
     </button>
+
   </div>
 
-  <section class="scoreboard">
+  <!-- TURN / RESULT -->
 
-    <div class="player-card red active" id="redCard">
-      <div class="player-info">
-        <span class="player-dot"></span>
-        <span class="player-name">PLAYER 01</span>
-      </div>
-      <div class="score" id="redScore">00</div>
-    </div>
+  <div
+    class="status"
+    id="status"
+    aria-live="polite"
+  >
+    <span class="status-dot"></span>
 
-    <div class="round-info">
-      <div class="round-number" id="roundNumber">01</div>
-      ROUND
-    </div>
-
-    <div class="player-card yellow" id="yellowCard">
-      <div class="player-info">
-        <span class="player-name" id="yellowName">PLAYER 02</span>
-        <span class="player-dot"></span>
-      </div>
-      <div class="score" id="yellowScore">00</div>
-    </div>
-
-  </section>
-
-  <div class="status-bar" id="statusBar" aria-live="polite">
-    <span class="status-light"></span>
-    <span id="statusText">PLAYER 01'S TURN</span>
+    <span
+      class="status-text"
+      id="statusText"
+    >
+      PLAYER 01'S TURN
+    </span>
   </div>
 
-  <section class="arena">
-    <div class="column-markers" id="markers"></div>
+  <!-- BOARD -->
 
-    <div class="board-shell">
+  <section class="arena" id="arena">
+
+    <div
+      class="board-group"
+      id="boardGroup"
+    >
+
       <div
-        id="board"
-        role="group"
-        aria-label="コネクトフォーの盤面"
+        class="column-markers"
+        id="markers"
       ></div>
+
+      <div class="board-shell">
+
+        <div
+          id="board"
+          role="group"
+          aria-label="コネクトフォーの盤面"
+        ></div>
+
+      </div>
+
     </div>
+
   </section>
 
-  <div class="result" aria-live="polite">
-    <div class="result-title" id="resultTitle">
-      READY TO PLAY
-    </div>
-    <div class="result-sub" id="resultSub">
-      CONNECT FOUR TO WIN
-    </div>
-  </div>
+  <!-- CONTROLS -->
 
   <div class="controls">
+
     <button
       class="control-btn"
       id="undoBtn"
-      title="元に戻す"
       aria-label="元に戻す"
       disabled
-    >↶</button>
+    >
 
-    <button class="primary-btn" id="resetBtn">
-      NEW GAME
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 14 4 9l5-5"/>
+        <path d="M4 9h10a6 6 0 0 1 0 12"/>
+      </svg>
+
+      UNDO
+
     </button>
 
     <button
       class="control-btn"
-      id="clearBtn"
-      title="スコアをリセット"
-      aria-label="スコアをリセット"
-    >⟳</button>
-  </div>
+      id="resetBtn"
+      aria-label="リセット"
+    >
 
-  <div class="footer">
-    CONNECT IV — TACTICAL GRID SYSTEM
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 12a9 9 0 1 1 9 9"/>
+        <path d="M3 4v8h8"/>
+      </svg>
+
+      RESET
+
+    </button>
+
   </div>
 
 </main>
 
-<canvas class="confetti-canvas" id="confetti"></canvas>
+<canvas id="confetti"></canvas>
 
 <script>
 "use strict";
@@ -784,42 +1036,43 @@ h1 span {
 const ROWS = 6;
 const COLS = 7;
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+  document.getElementById(id);
 
 const boardEl = $("board");
-const markersEl = $("markers");
-const undoBtn = $("undoBtn");
+const arenaEl = $("arena");
+const boardGroup = $("boardGroup");
 
 const colors = {
   red: "#ff3964",
   yellow: "#ffc83d"
 };
 
-let board = createEmptyBoard();
+let board = emptyBoard();
 let cells = [];
 let markers = [];
 
 let current = "red";
 let mode = "pvp";
+
 let gameOver = false;
 let isAnimating = false;
-let soundEnabled = true;
-let history = [];
 
-let round = 1;
-let scores = { red: 0, yellow: 0 };
+let history = [];
+let savedWinLine = null;
 
 let session = 0;
 let cpuTimer = null;
-let hoverColumn = -1;
-let confettiFrame = null;
+
+let soundEnabled = true;
 let audioContext = null;
 
-const reducedMotion = window.matchMedia(
+const reducedMotion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-function createEmptyBoard() {
+function emptyBoard() {
+
   return Array.from(
     { length: ROWS },
     () => Array(COLS).fill(null)
@@ -827,76 +1080,190 @@ function createEmptyBoard() {
 }
 
 function opponent(color) {
-  return color === "red" ? "yellow" : "red";
+
+  return color === "red"
+    ? "yellow"
+    : "red";
 }
 
 function playerName(color) {
-  if (color === "red") return "PLAYER 01";
-  return mode === "cpu" ? "COMPUTER" : "PLAYER 02";
+
+  if (color === "red") {
+    return "PLAYER 01";
+  }
+
+  return mode === "cpu"
+    ? "COMPUTER"
+    : "PLAYER 02";
 }
+
+/* =========================
+   RESPONSIVE BOARD SIZE
+========================= */
+
+function fitBoard() {
+
+  const width =
+    arenaEl.clientWidth;
+
+  const height =
+    arenaEl.clientHeight;
+
+  if (!width || !height) return;
+
+  /*
+    横幅：盤面 + 左右パディング + 枠線
+    縦幅：盤面 + 矢印 + 枠線 + 余白
+  */
+
+  const shellWidth = 22;
+  const verticalExtra = 57;
+
+  const maxByHeight =
+    Math.max(
+      1,
+      (height - verticalExtra) * 7 / 6
+      + shellWidth
+    );
+
+  const size = Math.max(
+    1,
+    Math.min(width, maxByHeight, 528)
+  );
+
+  boardGroup.style.width =
+    `${Math.floor(size)}px`;
+
+  if (savedWinLine) {
+
+    drawWinLine(
+      savedWinLine.line,
+      savedWinLine.color,
+      false
+    );
+  }
+}
+
+const resizeObserver =
+  new ResizeObserver(fitBoard);
+
+resizeObserver.observe(arenaEl);
+
+window.addEventListener(
+  "resize",
+  fitBoard
+);
+
+window.visualViewport?.addEventListener(
+  "resize",
+  fitBoard
+);
 
 /* =========================
    BUILD BOARD
 ========================= */
 
 function buildBoard() {
+
   boardEl.innerHTML = "";
-  markersEl.innerHTML = "";
+  $("markers").innerHTML = "";
 
   cells = [];
   markers = [];
 
   for (let c = 0; c < COLS; c++) {
-    const marker = document.createElement("div");
-    marker.className = "marker";
-    marker.textContent = `0${c + 1}`;
 
-    markersEl.appendChild(marker);
+    const marker =
+      document.createElement("button");
+
+    marker.className = "marker";
+
+    marker.setAttribute(
+      "aria-label",
+      `${c + 1}列目に落とす`
+    );
+
+    marker.addEventListener(
+      "click",
+      () => {
+        if (!inputLocked()) {
+          initAudio();
+          dropDisc(c);
+        }
+      }
+    );
+
+    marker.addEventListener(
+      "pointerenter",
+      event => {
+
+        if (
+          event.pointerType !== "touch" &&
+          !inputLocked()
+        ) {
+          showPreview(c);
+        }
+      }
+    );
+
+    marker.addEventListener(
+      "pointerleave",
+      clearPreview
+    );
+
+    $("markers").appendChild(marker);
     markers.push(marker);
   }
 
   for (let r = 0; r < ROWS; r++) {
+
     for (let c = 0; c < COLS; c++) {
 
-      const cell = document.createElement("div");
+      const cell =
+        document.createElement("div");
 
       cell.className = "cell";
       cell.dataset.row = r;
       cell.dataset.col = c;
-
-      if (r === 0) {
-        cell.tabIndex = 0;
-        cell.setAttribute("role", "button");
-        cell.setAttribute(
-          "aria-label",
-          `${c + 1}列目にコインを落とす`
-        );
-      }
 
       boardEl.appendChild(cell);
       cells.push(cell);
     }
   }
 
-  const svg = document.createElementNS(
-    "http://www.w3.org/2000/svg",
-    "svg"
-  );
+  const svg =
+    document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
 
   svg.id = "win-line";
-  svg.setAttribute("aria-hidden", "true");
+
+  svg.setAttribute(
+    "aria-hidden",
+    "true"
+  );
 
   boardEl.appendChild(svg);
 }
 
 function getCell(row, col) {
+
   return cells[row * COLS + col];
 }
 
-function getEmptyRow(col, state = board) {
+function getEmptyRow(
+  col,
+  state = board
+) {
+
   for (let r = ROWS - 1; r >= 0; r--) {
-    if (state[r][col] === null) return r;
+
+    if (state[r][col] === null) {
+      return r;
+    }
   }
+
   return -1;
 }
 
@@ -905,113 +1272,180 @@ function getEmptyRow(col, state = board) {
 ========================= */
 
 function inputLocked() {
-  return gameOver ||
+
+  return (
+    gameOver ||
     isAnimating ||
-    (mode === "cpu" && current === "yellow");
+    (
+      mode === "cpu" &&
+      current === "yellow"
+    )
+  );
 }
 
-boardEl.addEventListener("click", event => {
-  if (inputLocked()) return;
+function columnFromX(clientX) {
 
-  const cell = event.target.closest(".cell");
-  if (!cell) return;
+  const rect =
+    boardEl.getBoundingClientRect();
 
-  initAudio();
-  dropDisc(Number(cell.dataset.col));
-});
+  return Math.max(
+    0,
+    Math.min(
+      COLS - 1,
+      Math.floor(
+        (clientX - rect.left)
+        / rect.width * COLS
+      )
+    )
+  );
+}
 
-boardEl.addEventListener("pointermove", event => {
-  if (event.pointerType === "touch") return;
-  if (inputLocked()) return;
+boardEl.addEventListener(
+  "click",
+  event => {
 
-  const cell = event.target.closest(".cell");
-  if (!cell) return;
+    if (inputLocked()) return;
 
-  showPreview(Number(cell.dataset.col));
-});
-
-boardEl.addEventListener("pointerleave", clearPreview);
-
-boardEl.addEventListener("focusin", event => {
-  if (inputLocked()) return;
-
-  const cell = event.target.closest(".cell");
-
-  if (cell) showPreview(Number(cell.dataset.col));
-});
-
-boardEl.addEventListener("focusout", clearPreview);
-
-boardEl.addEventListener("keydown", event => {
-  if (inputLocked()) return;
-
-  const cell = event.target.closest(".cell");
-  if (!cell) return;
-
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
     initAudio();
-    dropDisc(Number(cell.dataset.col));
-  }
-});
 
-document.addEventListener("keydown", event => {
-  if (inputLocked() || event.repeat) return;
+    const cell =
+      event.target.closest(".cell");
 
-  const col = Number(event.key) - 1;
+    const col = cell
+      ? Number(cell.dataset.col)
+      : columnFromX(event.clientX);
 
-  if (Number.isInteger(col) && col >= 0 && col < COLS) {
-    initAudio();
     dropDisc(col);
   }
-});
+);
+
+boardEl.addEventListener(
+  "pointermove",
+  event => {
+
+    if (
+      inputLocked() ||
+      event.pointerType === "touch"
+    ) return;
+
+    showPreview(
+      columnFromX(event.clientX)
+    );
+  }
+);
+
+boardEl.addEventListener(
+  "pointerleave",
+  clearPreview
+);
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      inputLocked() ||
+      event.repeat
+    ) return;
+
+    if (/^[1-7]$/.test(event.key)) {
+
+      initAudio();
+
+      dropDisc(
+        Number(event.key) - 1
+      );
+    }
+  }
+);
+
+/* iOSのスクロールを防止 */
+
+document.addEventListener(
+  "touchmove",
+  event => {
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+  },
+  { passive: false }
+);
 
 /* =========================
-   COLUMN PREVIEW
+   PREVIEW
 ========================= */
 
+let previewCol = -1;
+
 function showPreview(col) {
+
+  if (previewCol === col) return;
+
   clearPreview();
 
   const row = getEmptyRow(col);
+
   if (row < 0) return;
 
-  hoverColumn = col;
+  previewCol = col;
 
-  markers[col].classList.add("selected");
+  markers[col].classList.add(
+    "selected"
+  );
 
   for (let r = 0; r < ROWS; r++) {
-    getCell(r, col).classList.add("selected");
+
+    getCell(r, col).classList.add(
+      "selected"
+    );
   }
 
-  getCell(row, col).classList.add("preview");
+  getCell(row, col).classList.add(
+    "preview"
+  );
 }
 
 function clearPreview() {
-  hoverColumn = -1;
+
+  previewCol = -1;
 
   cells.forEach(cell => {
-    cell.classList.remove("selected", "preview");
+
+    cell.classList.remove(
+      "selected",
+      "preview"
+    );
   });
 
   markers.forEach(marker => {
-    marker.classList.remove("selected");
+
+    marker.classList.remove(
+      "selected"
+    );
   });
 }
 
 /* =========================
-   DROP CONTROLLER
+   DROP DISC
 ========================= */
 
 async function dropDisc(col) {
 
-  if (gameOver || isAnimating) return;
-  if (col < 0 || col >= COLS) return;
+  if (
+    gameOver ||
+    isAnimating ||
+    col < 0 ||
+    col >= COLS
+  ) return;
 
   const row = getEmptyRow(col);
 
-  if (row === -1) {
-    invalidSound();
+  if (row < 0) {
+
+    playTone(
+      110, .1, "triangle", .05, 80
+    );
+
     return;
   }
 
@@ -1019,148 +1453,214 @@ async function dropDisc(col) {
   const activeSession = session;
 
   isAnimating = true;
+
   clearPreview();
   updateControls();
 
   dropSound();
 
-  const disc = createDisc(row, col, color);
+  const disc =
+    document.createElement("div");
 
-  await animateDrop(disc, row, col);
+  disc.className =
+    `disc ${color} falling`;
 
-  // リセット後に古い処理が実行されるのを防止
-  if (activeSession !== session) return;
+  getCell(row, col).appendChild(disc);
 
-  board[row][col] = color;
+  await animateDrop(
+    disc,
+    row,
+    col,
+    color
+  );
 
-  history.push({ row, col, color });
+  /*
+    アニメーション中に
+    リセットされた場合は処理を中止
+  */
+
+  if (activeSession !== session) {
+    return;
+  }
 
   disc.classList.remove("falling");
 
-  impactSound();
-  impactEffect(row, col, color);
+  board[row][col] = color;
 
-  if ("vibrate" in navigator && !reducedMotion) {
-    navigator.vibrate(12);
-  }
+  history.push({
+    row,
+    col,
+    color
+  });
 
-  const winLine = getWinLine(row, col, color);
+  isAnimating = false;
 
-  if (winLine) {
+  const line =
+    getWinLine(row, col, color);
+
+  if (line) {
+
     gameOver = true;
-    isAnimating = false;
 
-    scores[color]++;
-
-    updateScores();
-    showVictory(color, winLine);
+    showVictory(color, line);
     updateControls();
 
     return;
   }
 
   if (board.every(r => r.every(Boolean))) {
-    gameOver = true;
-    isAnimating = false;
 
-    $("statusText").textContent = "GAME COMPLETE";
-    $("resultTitle").textContent = "DRAW";
-    $("resultSub").textContent = "NO MORE MOVES";
+    gameOver = true;
+
+    setStatus(
+      "DRAW",
+      "#c6d3e5",
+      true
+    );
 
     updateControls();
+
     return;
   }
 
   current = opponent(current);
-  isAnimating = false;
 
   updateUI();
   scheduleCPU();
 }
 
 /* =========================
-   PHYSICS ANIMATION
+   DROP ANIMATION
 ========================= */
 
-function createDisc(row, col, color) {
-  const disc = document.createElement("div");
+async function animateDrop(
+  disc,
+  row,
+  col,
+  color
+) {
 
-  disc.className = `disc ${color} falling`;
+  const activeSession = session;
 
-  getCell(row, col).appendChild(disc);
+  if (reducedMotion) {
 
-  return disc;
-}
+    impactSound();
 
-async function animateDrop(disc, row, col) {
+    return;
+  }
 
-  if (reducedMotion) return;
+  const targetRect =
+    getCell(row, col)
+      .getBoundingClientRect();
 
-  const targetCell = getCell(row, col);
-  const firstCell = getCell(0, col);
-
-  const targetRect = targetCell.getBoundingClientRect();
-  const firstRect = firstCell.getBoundingClientRect();
+  const topRect =
+    getCell(0, col)
+      .getBoundingClientRect();
 
   const size = targetRect.height;
 
   const distance =
-    targetRect.top - firstRect.top + size * 1.2;
+    targetRect.top -
+    topRect.top +
+    size * 1.15;
 
-  const duration = Math.min(
-    720,
-    190 + Math.sqrt(distance) * 23
-  );
+  const fallDuration =
+    Math.min(
+      470,
+      110 + Math.sqrt(distance) * 17
+    );
 
-  const bounce = Math.min(19, size * .25);
+  /* 重力による落下 */
 
-  const animation = disc.animate(
+  const fall = disc.animate(
     [
       {
-        transform: `translateY(${-distance}px)`,
-        offset: 0,
-        easing: "cubic-bezier(.5,.02,.9,.45)"
+        transform:
+          `translateY(${-distance}px)`
       },
       {
-        transform: "translateY(0) scale(1.07,.89)",
-        offset: .65,
-        easing: "ease-out"
-      },
-      {
-        transform: `translateY(${-bounce}px) scale(.98,1.03)`,
-        offset: .79,
-        easing: "ease-in"
-      },
-      {
-        transform: "translateY(0) scale(1.03,.96)",
-        offset: .90,
-        easing: "ease-out"
-      },
-      {
-        transform: "translateY(-2px)",
-        offset: .95
-      },
-      {
-        transform: "translateY(0) scale(1)",
-        offset: 1
+        transform:
+          "translateY(0)"
       }
     ],
     {
-      duration,
-      fill: "none"
+      duration: fallDuration,
+      easing:
+        "cubic-bezier(.45,.02,.85,.5)",
+      fill: "forwards"
     }
   );
 
   try {
-    await animation.finished;
+
+    await fall.finished;
+
   } catch {
-    // リセットによってアニメーションが
-    // キャンセルされた場合
+
+    return;
+  }
+
+  if (session !== activeSession) {
+    return;
+  }
+
+  fall.cancel();
+
+  /* 着地した瞬間にエフェクト */
+
+  impactSound();
+  impactEffect(row, col, color);
+
+  const bounce =
+    Math.min(15, size * .25);
+
+  /* 着地時の変形と減衰バウンド */
+
+  const landing = disc.animate(
+    [
+      {
+        transform:
+          "translateY(0) scale(1.08,.88)",
+        offset: 0,
+        easing: "ease-out"
+      },
+      {
+        transform:
+          `translateY(${-bounce}px) scale(.98,1.03)`,
+        offset: .35,
+        easing: "ease-in"
+      },
+      {
+        transform:
+          "translateY(0) scale(1.03,.96)",
+        offset: .7,
+        easing: "ease-out"
+      },
+      {
+        transform:
+          "translateY(-2px)",
+        offset: .85
+      },
+      {
+        transform:
+          "translateY(0) scale(1)",
+        offset: 1
+      }
+    ],
+    {
+      duration: 210
+    }
+  );
+
+  try {
+    await landing.finished;
+  } catch {
+    // リセット時のキャンセル
   }
 }
 
 /* =========================
-   IMPACT PARTICLES
+   IMPACT EFFECT
 ========================= */
 
 function impactEffect(row, col, color) {
@@ -1169,9 +1669,11 @@ function impactEffect(row, col, color) {
 
   const cell = getCell(row, col);
 
-  const wave = document.createElement("div");
+  const wave =
+    document.createElement("div");
 
   wave.className = "shockwave";
+
   wave.style.setProperty(
     "--effect-color",
     colors[color]
@@ -1179,21 +1681,17 @@ function impactEffect(row, col, color) {
 
   cell.appendChild(wave);
 
-  setTimeout(() => wave.remove(), 500);
+  setTimeout(
+    () => wave.remove(),
+    450
+  );
 
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 10; i++) {
 
-    const particle = document.createElement("div");
-
-    const angle = (Math.PI * 2 / 12) * i
-      + Math.random() * .3;
-
-    const distance = 18 + Math.random() * 28;
+    const particle =
+      document.createElement("div");
 
     particle.className = "particle";
-
-    particle.style.left = "50%";
-    particle.style.top = "50%";
 
     particle.style.setProperty(
       "--effect-color",
@@ -1202,32 +1700,44 @@ function impactEffect(row, col, color) {
 
     cell.appendChild(particle);
 
-    const animation = particle.animate(
+    const angle =
+      i / 10 * Math.PI * 2
+      + Math.random() * .4;
+
+    const distance =
+      cell.clientWidth *
+      (.4 + Math.random() * .5);
+
+    const x =
+      Math.cos(angle) * distance;
+
+    const y =
+      Math.sin(angle) * distance;
+
+    particle.animate(
       [
         {
-          transform: "translate(-50%,-50%) scale(1.3)",
+          transform:
+            "translate(-50%,-50%) scale(1)",
           opacity: 1
         },
         {
-          transform: `
-            translate(
-              ${Math.cos(angle) * distance}px,
-              ${Math.sin(angle) * distance}px
-            )
-            scale(0)
-          `,
+          transform:
+            `translate(${x}px,${y}px) scale(0)`,
           opacity: 0
         }
       ],
       {
-        duration: 300 + Math.random() * 180,
-        easing: "cubic-bezier(.1,.7,.3,1)"
-      }
-    );
+        duration:
+          250 + Math.random() * 150,
 
-    animation.finished
+        easing: "ease-out"
+      }
+    ).finished
       .catch(() => {})
-      .finally(() => particle.remove());
+      .finally(
+        () => particle.remove()
+      );
   }
 }
 
@@ -1235,14 +1745,22 @@ function impactEffect(row, col, color) {
    WIN DETECTION
 ========================= */
 
-function inRange(row, col) {
-  return row >= 0 &&
-    row < ROWS &&
-    col >= 0 &&
-    col < COLS;
+function inRange(r, c) {
+
+  return (
+    r >= 0 &&
+    r < ROWS &&
+    c >= 0 &&
+    c < COLS
+  );
 }
 
-function getWinLine(row, col, color, state = board) {
+function getWinLine(
+  row,
+  col,
+  color,
+  state = board
+) {
 
   const directions = [
     [0, 1],
@@ -1258,8 +1776,13 @@ function getWinLine(row, col, color, state = board) {
     let r = row + dr;
     let c = col + dc;
 
-    while (inRange(r, c) && state[r][c] === color) {
+    while (
+      inRange(r, c) &&
+      state[r][c] === color
+    ) {
+
       line.push([r, c]);
+
       r += dr;
       c += dc;
     }
@@ -1267,108 +1790,150 @@ function getWinLine(row, col, color, state = board) {
     r = row - dr;
     c = col - dc;
 
-    while (inRange(r, c) && state[r][c] === color) {
+    while (
+      inRange(r, c) &&
+      state[r][c] === color
+    ) {
+
       line.unshift([r, c]);
+
       r -= dr;
       c -= dc;
     }
 
-    if (line.length >= 4) return line;
+    if (line.length >= 4) {
+      return line;
+    }
   }
 
   return null;
 }
 
 /* =========================
-   VICTORY EFFECTS
+   VICTORY
 ========================= */
 
 function showVictory(color, line) {
 
   clearPreview();
 
-  const winningCells = new Set(
-    line.map(([r, c]) => r * COLS + c)
+  const winners = new Set(
+    line.map(
+      ([r, c]) => r * COLS + c
+    )
   );
 
   cells.forEach((cell, index) => {
 
-    const disc = cell.querySelector(".disc");
+    const disc =
+      cell.querySelector(".disc");
+
     if (!disc) return;
 
-    if (winningCells.has(index)) {
-      disc.classList.add("win");
-    } else {
-      disc.classList.add("dim");
-    }
+    disc.classList.add(
+      winners.has(index)
+        ? "win"
+        : "dim"
+    );
   });
 
   drawWinLine(line, color);
 
-  $("statusText").textContent = "MATCH COMPLETE";
+  let message =
+    `${playerName(color)} WINS!`;
 
-  $("resultTitle").textContent =
-    mode === "cpu"
-      ? color === "red" ? "VICTORY!" : "DEFEATED"
-      : `${playerName(color)} WINS!`;
+  if (mode === "cpu") {
 
-  $("resultTitle").classList.add("victory");
+    message = color === "red"
+      ? "VICTORY!"
+      : "COMPUTER WINS!";
+  }
 
-  $("resultSub").textContent =
-    `${line.length} CONNECTED — ROUND COMPLETE`;
+  setStatus(
+    message,
+    colors[color],
+    true
+  );
 
   victorySound();
 
   if (!reducedMotion) {
     launchConfetti(color);
   }
-
-  if ("vibrate" in navigator && !reducedMotion) {
-    navigator.vibrate([50, 40, 50, 40, 100]);
-  }
 }
 
-let savedWinLine = null;
+function drawWinLine(
+  line,
+  color,
+  animate = true
+) {
 
-function drawWinLine(line, color, animate = true) {
-
-  savedWinLine = { line, color };
+  savedWinLine = {
+    line,
+    color
+  };
 
   const svg = $("win-line");
+
+  if (!svg) return;
+
   svg.innerHTML = "";
 
-  const rect = boardEl.getBoundingClientRect();
+  const rect =
+    boardEl.getBoundingClientRect();
 
   function center(row, col) {
-    const cellRect = getCell(row, col)
-      .getBoundingClientRect();
+
+    const cell =
+      getCell(row, col)
+        .getBoundingClientRect();
 
     return {
-      x: cellRect.left - rect.left + cellRect.width / 2,
-      y: cellRect.top - rect.top + cellRect.height / 2
+      x:
+        cell.left - rect.left
+        + cell.width / 2,
+
+      y:
+        cell.top - rect.top
+        + cell.height / 2
     };
   }
 
   const first = center(...line[0]);
-  const last = center(...line[line.length - 1]);
 
-  const laser = document.createElementNS(
-    "http://www.w3.org/2000/svg",
-    "line"
+  const last = center(
+    ...line[line.length - 1]
   );
+
+  const laser =
+    document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "line"
+    );
 
   laser.setAttribute("x1", first.x);
   laser.setAttribute("y1", first.y);
   laser.setAttribute("x2", last.x);
   laser.setAttribute("y2", last.y);
 
-  laser.setAttribute("stroke", "#ffffff");
-  laser.setAttribute("stroke-width", "3");
-  laser.setAttribute("stroke-linecap", "round");
+  laser.setAttribute(
+    "stroke",
+    "#ffffff"
+  );
+
+  laser.setAttribute(
+    "stroke-width",
+    "3"
+  );
+
+  laser.setAttribute(
+    "stroke-linecap",
+    "round"
+  );
 
   laser.style.filter =
-    `drop-shadow(0 0 5px ${colors[color]}) ` +
-    `drop-shadow(0 0 9px ${colors[color]})`;
+    `drop-shadow(0 0 5px ${colors[color]})
+     drop-shadow(0 0 9px ${colors[color]})`;
 
   svg.appendChild(laser);
 
@@ -1382,16 +1947,18 @@ function drawWinLine(line, color, animate = true) {
     laser.animate(
       [
         {
-          strokeDasharray: `${length} ${length}`,
+          strokeDasharray:
+            `${length} ${length}`,
           strokeDashoffset: length
         },
         {
-          strokeDasharray: `${length} ${length}`,
+          strokeDasharray:
+            `${length} ${length}`,
           strokeDashoffset: 0
         }
       ],
       {
-        duration: 450,
+        duration: 400,
         fill: "forwards",
         easing: "ease-out"
       }
@@ -1399,79 +1966,21 @@ function drawWinLine(line, color, animate = true) {
   }
 }
 
-window.addEventListener("resize", () => {
-  if (savedWinLine) {
-    drawWinLine(
-      savedWinLine.line,
-      savedWinLine.color,
-      false
-    );
-  }
-});
-
 /* =========================
    CPU AI
 ========================= */
 
 function availableColumns(state) {
-  return [3, 2, 4, 1, 5, 0, 6].filter(
-    col => state[0][col] === null
-  );
-}
 
-function findWinningMove(state, color) {
-
-  for (const col of availableColumns(state)) {
-
-    const row = getEmptyRow(col, state);
-
-    state[row][col] = color;
-
-    const wins = getWinLine(
-      row, col, color, state
+  return [3, 2, 4, 1, 5, 0, 6]
+    .filter(
+      c => state[0][c] === null
     );
-
-    state[row][col] = null;
-
-    if (wins) return col;
-  }
-
-  return -1;
-}
-
-function evaluateWindow(window) {
-
-  const cpu = window.filter(
-    x => x === "yellow"
-  ).length;
-
-  const human = window.filter(
-    x => x === "red"
-  ).length;
-
-  const empty = 4 - cpu - human;
-
-  if (cpu === 4) return 100000;
-  if (human === 4) return -100000;
-
-  if (cpu === 3 && empty === 1) return 120;
-  if (human === 3 && empty === 1) return -150;
-
-  if (cpu === 2 && empty === 2) return 15;
-  if (human === 2 && empty === 2) return -18;
-
-  return 0;
 }
 
 function evaluateBoard(state) {
 
   let score = 0;
-
-  // 中央列を優先
-  for (let r = 0; r < ROWS; r++) {
-    if (state[r][3] === "yellow") score += 7;
-    if (state[r][3] === "red") score -= 7;
-  }
 
   const directions = [
     [0, 1],
@@ -1480,25 +1989,54 @@ function evaluateBoard(state) {
     [1, -1]
   ];
 
+  /* 中央列を評価 */
+
+  for (let r = 0; r < ROWS; r++) {
+
+    if (state[r][3] === "yellow") {
+      score += 7;
+    }
+
+    if (state[r][3] === "red") {
+      score -= 7;
+    }
+  }
+
+  /* 4マス単位で評価 */
+
   for (let r = 0; r < ROWS; r++) {
 
     for (let c = 0; c < COLS; c++) {
 
       for (const [dr, dc] of directions) {
 
-        if (!inRange(r + dr * 3, c + dc * 3)) {
-          continue;
-        }
+        if (
+          !inRange(
+            r + dr * 3,
+            c + dc * 3
+          )
+        ) continue;
 
-        const window = [];
+        let cpu = 0;
+        let human = 0;
 
         for (let i = 0; i < 4; i++) {
-          window.push(
-            state[r + dr * i][c + dc * i]
-          );
+
+          const value =
+            state[r + dr * i]
+                 [c + dc * i];
+
+          if (value === "yellow") cpu++;
+          if (value === "red") human++;
         }
 
-        score += evaluateWindow(window);
+        if (cpu && human) continue;
+
+        if (cpu === 3) score += 120;
+        if (cpu === 2) score += 15;
+
+        if (human === 3) score -= 150;
+        if (human === 2) score -= 18;
       }
     }
   }
@@ -1517,27 +2055,48 @@ function minimax(
 
   if (lastMove) {
 
-    const { row, col, color } = lastMove;
+    const {
+      row,
+      col,
+      color
+    } = lastMove;
 
-    if (getWinLine(row, col, color, state)) {
+    if (
+      getWinLine(
+        row,
+        col,
+        color,
+        state
+      )
+    ) {
+
       return color === "yellow"
         ? 1000000 + depth
         : -1000000 - depth;
     }
   }
 
-  const columns = availableColumns(state);
+  const columns =
+    availableColumns(state);
 
-  if (columns.length === 0) return 0;
-  if (depth === 0) return evaluateBoard(state);
+  if (!columns.length) return 0;
 
-  let best = maximizing ? -Infinity : Infinity;
+  if (depth === 0) {
+    return evaluateBoard(state);
+  }
 
-  const color = maximizing ? "yellow" : "red";
+  let best = maximizing
+    ? -Infinity
+    : Infinity;
+
+  const color = maximizing
+    ? "yellow"
+    : "red";
 
   for (const col of columns) {
 
-    const row = getEmptyRow(col, state);
+    const row =
+      getEmptyRow(col, state);
 
     state[row][col] = color;
 
@@ -1553,9 +2112,12 @@ function minimax(
     state[row][col] = null;
 
     if (maximizing) {
+
       best = Math.max(best, value);
       alpha = Math.max(alpha, best);
+
     } else {
+
       best = Math.min(best, value);
       beta = Math.min(beta, best);
     }
@@ -1568,31 +2130,20 @@ function minimax(
 
 function chooseCPUMove() {
 
-  const state = board.map(row => [...row]);
+  const state =
+    board.map(row => [...row]);
 
-  // 即勝利できる場合
-  const winningMove = findWinningMove(
-    state, "yellow"
-  );
-
-  if (winningMove >= 0) return winningMove;
-
-  // 相手の即勝利を阻止
-  const blockingMove = findWinningMove(
-    state, "red"
-  );
-
-  if (blockingMove >= 0) return blockingMove;
-
-  // Minimax + Alpha-Beta Pruning
-  const columns = availableColumns(state);
+  const columns =
+    availableColumns(state);
 
   let bestCol = columns[0] ?? -1;
+
   let bestScore = -Infinity;
 
   for (const col of columns) {
 
-    const row = getEmptyRow(col, state);
+    const row =
+      getEmptyRow(col, state);
 
     state[row][col] = "yellow";
 
@@ -1612,6 +2163,7 @@ function chooseCPUMove() {
     state[row][col] = null;
 
     if (score > bestScore) {
+
       bestScore = score;
       bestCol = col;
     }
@@ -1630,17 +2182,20 @@ function scheduleCPU() {
     gameOver
   ) return;
 
-  const activeSession = session;
+  setStatus(
+    "COMPUTER'S TURN...",
+    colors.yellow
+  );
 
-  $("statusText").textContent =
-    "COMPUTER IS THINKING...";
+  const activeSession = session;
 
   cpuTimer = setTimeout(() => {
 
     if (
-      session !== activeSession ||
+      activeSession !== session ||
       gameOver ||
       isAnimating ||
+      current !== "yellow" ||
       mode !== "cpu"
     ) return;
 
@@ -1648,33 +2203,58 @@ function scheduleCPU() {
 
     if (col >= 0) dropDisc(col);
 
-  }, 450 + Math.random() * 350);
+  }, 400);
 }
 
 /* =========================
-   UNDO / RESET
+   UNDO
 ========================= */
 
 function undoMove() {
 
   if (
     isAnimating ||
-    gameOver ||
-    history.length === 0
+    !history.length
   ) return;
 
-  clearTimeout(cpuTimer);
+  session++;
 
-  // CPU戦ではプレイヤーの手番まで戻す
+  clearTimeout(cpuTimer);
+  stopConfetti();
+
+  gameOver = false;
+  savedWinLine = null;
+
+  $("win-line").innerHTML = "";
+
+  cells.forEach(cell => {
+
+    const disc =
+      cell.querySelector(".disc");
+
+    disc?.classList.remove(
+      "win",
+      "dim"
+    );
+
+    cell.querySelectorAll(
+      ".particle, .shockwave"
+    ).forEach(
+      el => el.remove()
+    );
+  });
+
   do {
 
     const move = history.pop();
+
     if (!move) break;
 
     board[move.row][move.col] = null;
 
     getCell(move.row, move.col)
-      .querySelector(".disc")?.remove();
+      .querySelector(".disc")
+      ?.remove();
 
     current = move.color;
 
@@ -1687,10 +2267,16 @@ function undoMove() {
   clearPreview();
   updateUI();
 
-  playTone(350, .08, "sine", .05, 180);
+  playTone(
+    350, .08, "sine", .05, 180
+  );
 }
 
-function resetGame(nextRound = true) {
+/* =========================
+   RESET
+========================= */
+
+function resetGame() {
 
   session++;
 
@@ -1698,157 +2284,165 @@ function resetGame(nextRound = true) {
 
   boardEl.getAnimations({
     subtree: true
-  }).forEach(animation => animation.cancel());
+  }).forEach(
+    animation => animation.cancel()
+  );
 
   stopConfetti();
 
-  if (nextRound && gameOver) {
-    round++;
-  }
-
-  board = createEmptyBoard();
+  board = emptyBoard();
   history = [];
 
   current = "red";
+
   gameOver = false;
   isAnimating = false;
 
   savedWinLine = null;
+  previewCol = -1;
 
   buildBoard();
-
-  $("resultTitle").classList.remove("victory");
-  $("resultTitle").textContent = "READY TO PLAY";
-  $("resultSub").textContent = "CONNECT FOUR TO WIN";
-
-  updateScores();
   updateUI();
+  fitBoard();
 }
 
-$("resetBtn").addEventListener("click", () => {
-  initAudio();
-  resetGame();
-  playTone(520, .12, "sine", .05, 780);
-});
+$("resetBtn").addEventListener(
+  "click",
+  () => {
 
-undoBtn.addEventListener("click", undoMove);
+    initAudio();
+    resetGame();
 
-$("clearBtn").addEventListener("click", () => {
+    playTone(
+      520, .1, "sine", .05, 780
+    );
+  }
+);
 
-  scores = {
-    red: 0,
-    yellow: 0
-  };
+$("undoBtn").addEventListener(
+  "click",
+  () => {
 
-  round = 1;
-  resetGame(false);
-});
+    initAudio();
+    undoMove();
+  }
+);
+
+/* =========================
+   MODE SWITCH
+========================= */
 
 document.querySelectorAll(".mode-btn")
   .forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener(
+      "click",
+      () => {
 
-      if (button.dataset.mode === mode) return;
+        if (mode === button.dataset.mode) {
+          return;
+        }
 
-      mode = button.dataset.mode;
+        mode = button.dataset.mode;
 
-      document.querySelectorAll(".mode-btn")
-        .forEach(btn => {
-          btn.classList.toggle(
-            "active",
-            btn === button
-          );
-        });
+        document
+          .querySelectorAll(".mode-btn")
+          .forEach(btn => {
 
-      $("yellowName").textContent =
-        mode === "cpu" ? "COMPUTER" : "PLAYER 02";
+            const active =
+              btn === button;
 
-      scores = { red: 0, yellow: 0 };
-      round = 1;
+            btn.classList.toggle(
+              "active",
+              active
+            );
 
-      resetGame(false);
-    });
+            btn.setAttribute(
+              "aria-pressed",
+              String(active)
+            );
+          });
+
+        resetGame();
+      }
+    );
   });
 
 /* =========================
    UI
 ========================= */
 
-function updateScores() {
+function setStatus(
+  text,
+  color,
+  victory = false
+) {
 
-  $("redScore").textContent =
-    String(scores.red).padStart(2, "0");
+  document.documentElement.style
+    .setProperty("--accent", color);
 
-  $("yellowScore").textContent =
-    String(scores.yellow).padStart(2, "0");
+  $("statusText").textContent = text;
 
-  $("roundNumber").textContent =
-    String(round).padStart(2, "0");
+  $("status").classList.toggle(
+    "victory",
+    victory
+  );
 }
 
 function updateControls() {
 
-  undoBtn.disabled =
-    history.length === 0 ||
+  $("undoBtn").disabled = (
     isAnimating ||
-    gameOver;
+    history.length === 0
+  );
+
+  markers.forEach((marker, col) => {
+
+    marker.disabled =
+      inputLocked() ||
+      getEmptyRow(col) < 0;
+  });
 }
 
 function updateUI() {
 
-  document.documentElement.style
-    .setProperty("--accent", colors[current]);
-
-  $("redCard").classList.toggle(
-    "active",
-    current === "red"
+  setStatus(
+    `${playerName(current)}'S TURN`,
+    colors[current]
   );
-
-  $("yellowCard").classList.toggle(
-    "active",
-    current === "yellow"
-  );
-
-  $("statusText").textContent =
-    `${playerName(current)}'S TURN`;
-
-  if (history.length > 0) {
-    $("resultTitle").textContent =
-      `${String(history.length).padStart(2, "0")} / 42`;
-
-    $("resultSub").textContent = "MOVES PLAYED";
-  } else {
-    $("resultTitle").textContent = "READY TO PLAY";
-    $("resultSub").textContent = "CONNECT FOUR TO WIN";
-  }
 
   updateControls();
 }
 
 /* =========================
-   WEB AUDIO
+   SOUND
 ========================= */
 
 function initAudio() {
 
   if (!soundEnabled) return;
 
-  const Audio = window.AudioContext ||
+  const Audio =
+    window.AudioContext ||
     window.webkitAudioContext;
 
   if (!Audio) return;
 
   try {
+
     if (!audioContext) {
       audioContext = new Audio();
     }
 
-    if (audioContext.state === "suspended") {
-      audioContext.resume().catch(() => {});
+    if (
+      audioContext.state === "suspended"
+    ) {
+      audioContext.resume()
+        .catch(() => {});
     }
+
   } catch {
-    // 音声非対応環境でもゲームは継続
+    // 音声非対応環境でも継続
   }
 }
 
@@ -1861,85 +2455,122 @@ function playTone(
   delay = 0
 ) {
 
-  if (!soundEnabled || !audioContext) return;
+  if (
+    !soundEnabled ||
+    !audioContext
+  ) return;
 
   const ctx = audioContext;
-  const time = ctx.currentTime + delay;
+  const t = ctx.currentTime + delay;
 
-  const oscillator = ctx.createOscillator();
+  const oscillator =
+    ctx.createOscillator();
+
   const gain = ctx.createGain();
 
   oscillator.type = type;
 
-  oscillator.frequency.setValueAtTime(
-    frequency,
-    time
-  );
+  oscillator.frequency
+    .setValueAtTime(
+      frequency,
+      t
+    );
 
-  oscillator.frequency.exponentialRampToValueAtTime(
-    Math.max(1, endFrequency),
-    time + duration
-  );
+  oscillator.frequency
+    .exponentialRampToValueAtTime(
+      Math.max(1, endFrequency),
+      t + duration
+    );
 
-  gain.gain.setValueAtTime(.001, time);
+  gain.gain.setValueAtTime(
+    .001,
+    t
+  );
 
   gain.gain.exponentialRampToValueAtTime(
     volume,
-    time + .01
+    t + .01
   );
 
   gain.gain.exponentialRampToValueAtTime(
     .001,
-    time + duration
+    t + duration
   );
 
   oscillator.connect(gain);
   gain.connect(ctx.destination);
 
-  oscillator.start(time);
-  oscillator.stop(time + duration + .02);
+  oscillator.start(t);
+  oscillator.stop(t + duration + .02);
+
+  oscillator.onended = () => {
+    oscillator.disconnect();
+    gain.disconnect();
+  };
 }
 
 function dropSound() {
-  playTone(780, .16, "sine", .045, 220);
+
+  playTone(
+    700, .15, "sine", .04, 180
+  );
 }
 
 function impactSound() {
-  playTone(155, .13, "triangle", .16, 48);
-  playTone(1200, .055, "sine", .035, 480);
-}
 
-function invalidSound() {
-  playTone(110, .12, "triangle", .05, 80);
+  playTone(
+    150, .12, "triangle", .12, 45
+  );
+
+  playTone(
+    1100, .05, "sine", .035, 480
+  );
 }
 
 function victorySound() {
 
-  const notes = [
-    523.25,
-    659.25,
-    783.99,
-    1046.5
-  ];
+  [523.25, 659.25, 783.99, 1046.5]
+    .forEach((note, i) => {
 
-  notes.forEach((note, i) => {
-    playTone(
-      note,
-      .35,
-      "triangle",
-      .065,
-      note,
-      i * .11
-    );
-  });
+      playTone(
+        note,
+        .3,
+        "triangle",
+        .06,
+        note,
+        i * .1
+      );
+    });
 }
 
-$("soundBtn").addEventListener("click", () => {
+function updateSoundIcon() {
 
-  soundEnabled = !soundEnabled;
+  $("soundBtn").innerHTML = `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M3 9v6h4l5 4V5L7 9H3z"
+      />
 
-  $("soundBtn").textContent =
-    soundEnabled ? "♪" : "♪̸";
+      ${
+        soundEnabled
+          ? `
+            <path d="M16 8a6 6 0 0 1 0 8"/>
+            <path d="M19 5a10 10 0 0 1 0 14"/>
+          `
+          : `
+            <path d="m16 9 5 6"/>
+            <path d="m21 9-5 6"/>
+          `
+      }
+    </svg>
+  `;
 
   $("soundBtn").setAttribute(
     "aria-pressed",
@@ -1948,29 +2579,54 @@ $("soundBtn").addEventListener("click", () => {
 
   $("soundBtn").style.opacity =
     soundEnabled ? "1" : ".45";
+}
 
-  if (soundEnabled) {
-    initAudio();
-    playTone(660, .15, "sine", .05, 880);
+$("soundBtn").addEventListener(
+  "click",
+  () => {
+
+    soundEnabled = !soundEnabled;
+
+    updateSoundIcon();
+
+    if (soundEnabled) {
+
+      initAudio();
+
+      playTone(
+        660, .12, "sine", .05, 880
+      );
+    }
   }
-});
+);
 
 /* =========================
    CONFETTI
 ========================= */
 
 const canvas = $("confetti");
-const ctx = canvas.getContext("2d");
+
+const ctx =
+  canvas.getContext("2d");
+
+let confettiFrame = null;
 
 function stopConfetti() {
 
   if (confettiFrame !== null) {
-    cancelAnimationFrame(confettiFrame);
+
+    cancelAnimationFrame(
+      confettiFrame
+    );
+
     confettiFrame = null;
   }
 
   ctx?.clearRect(
-    0, 0, canvas.width, canvas.height
+    0,
+    0,
+    canvas.width,
+    canvas.height
   );
 }
 
@@ -1980,18 +2636,20 @@ function launchConfetti(color) {
 
   stopConfetti();
 
+  const width = innerWidth;
+  const height = innerHeight;
+
   const dpr = Math.min(
-    window.devicePixelRatio || 1,
+    devicePixelRatio || 1,
     2
   );
-
-  const width = window.innerWidth;
-  const height = window.innerHeight;
 
   canvas.width = width * dpr;
   canvas.height = height * dpr;
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(
+    dpr, 0, 0, dpr, 0, 0
+  );
 
   const palette = [
     colors[color],
@@ -2002,28 +2660,37 @@ function launchConfetti(color) {
   ];
 
   const particles = Array.from(
-    { length: 140 },
+    { length: 100 },
     (_, i) => ({
 
-      x: i % 2 === 0 ? 0 : width,
-      y: height * .55,
+      x: i % 2 ? width : 0,
+      y: height * .65,
 
-      vx: (i % 2 === 0 ? 1 : -1)
-        * (2 + Math.random() * 9),
+      vx:
+        (i % 2 ? -1 : 1) *
+        (2 + Math.random() * 8),
 
-      vy: -4 - Math.random() * 12,
+      vy:
+        -5 - Math.random() * 11,
 
-      gravity: .12 + Math.random() * .08,
+      gravity:
+        .12 + Math.random() * .08,
 
-      rotation: Math.random() * Math.PI * 2,
+      rotation:
+        Math.random() * Math.PI * 2,
 
-      spin: (Math.random() - .5) * .25,
+      spin:
+        (Math.random() - .5) * .25,
 
-      size: 3 + Math.random() * 6,
+      size:
+        3 + Math.random() * 5,
 
-      color: palette[
-        Math.floor(Math.random() * palette.length)
-      ]
+      color:
+        palette[
+          Math.floor(
+            Math.random() * palette.length
+          )
+        ]
     })
   );
 
@@ -2044,11 +2711,13 @@ function launchConfetti(color) {
 
     const elapsed = now - start;
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(
+      0, 0, width, height
+    );
 
     const opacity = Math.max(
       0,
-      1 - Math.max(0, elapsed - 2200) / 800
+      1 - Math.max(0, elapsed - 1600) / 900
     );
 
     for (const p of particles) {
@@ -2065,6 +2734,7 @@ function launchConfetti(color) {
       ctx.save();
 
       ctx.globalAlpha = opacity;
+
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rotation);
 
@@ -2080,14 +2750,19 @@ function launchConfetti(color) {
       ctx.restore();
     }
 
-    if (elapsed < 3000) {
-      confettiFrame = requestAnimationFrame(render);
+    if (elapsed < 2500) {
+
+      confettiFrame =
+        requestAnimationFrame(render);
+
     } else {
+
       stopConfetti();
     }
   }
 
-  confettiFrame = requestAnimationFrame(render);
+  confettiFrame =
+    requestAnimationFrame(render);
 }
 
 /* =========================
@@ -2095,8 +2770,9 @@ function launchConfetti(color) {
 ========================= */
 
 buildBoard();
-updateScores();
 updateUI();
+updateSoundIcon();
+fitBoard();
 
 </script>
 
